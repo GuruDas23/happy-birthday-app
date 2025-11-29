@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Generator</title>
+<style>
+body { font-family: Arial, sans-serif; text-align: center; padding: 40px; }
+input, select, button { padding: 10px; font-size: 16px; margin: 10px; }
+.message-box { margin-top: 20px; font-size: 22px; font-weight: bold; }
+</style>
+</head>
+<body>
+<h2>🎉 Happy Birthday Message Generator</h2>
+
+<input id="name" placeholder="Enter Name" />
+
+<select id="relation">
+<option value="Friend">Friend</option>
+<option value="Sister">Sister</option>
+<option value="Brother">Brother</option>
+<option value="Mom">Mom</option>
+<option value="Dad">Dad</option>
+<option value="Wife">Wife</option>
+<option value="Husband">Husband</option>
+</select>
+
+<button onclick="generate()">Generate 🎈</button>
+
+<div class="message-box" id="output"></div>
+
+<script>
+const messages = {
+  Friend: [
+    "Happy Birthday, NAME! 🎉 You make life more fun!",
+    "Cheers to you, NAME! 🥳 Stay awesome!",
+    "Wishing you joy and laughter, NAME! 🎈"
+  ],
+  Sister: [
+    "Happy Birthday, dear Sister NAME! 💖",
+    "Lots of love, NAME! 🎂 You’re the best sister ever!",
+    "Stay blessed, NAME! 🌸"
+  ],
+  Brother: [
+    "Happy Birthday, Brother NAME! 🎉",
+    "Cheers to my amazing bro, NAME! 🥳",
+    "Stay strong and happy, NAME! 💪🎈"
+  ],
+  Mom: [
+    "Happy Birthday Mom, NAME! ❤️",
+    "Lots of love to you, NAME! 🌷",
+    "You’re the heart of our home, NAME! 🎂"
+  ],
+  Dad: [
+    "Happy Birthday Dad, NAME! 🎉",
+    "Love you always, NAME! ❤️",
+    "You’re my hero, NAME! 👑"
+  ],
+  Wife: [
+    "Happy Birthday my love, NAME! ❤️🎉",
+    "You light up my world, NAME! 💖",
+    "Love you forever, NAME! 🌹"
+  ],
+  Husband: [
+    "Happy Birthday dear Husband, NAME! 🎉",
+    "You're my strength, NAME! ❤️",
+    "Love you endlessly, NAME! 💞"
+  ]
+};
+
+function generate() {
+  const name = document.getElementById("name").value.trim();
+  const relation = document.getElementById("relation").value;
+  if (!name) {
+    alert("Please enter a name");
+    return;
+  }
+  const list = messages[relation];
+  const msg = list[Math.floor(Math.random() * list.length)].replace("NAME", name);
+  document.getElementById("output").innerText = msg;
+}
+</script>
+
+</body>
+</html>
